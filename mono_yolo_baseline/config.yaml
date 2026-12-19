@@ -1,0 +1,79 @@
+# Paths relative to YOLO-tcy_v7 (not this YAML). Absolute paths also work.
+model:
+  name: yolo26s
+  pretrained: true
+  weights: auto          # auto -> configs/weights/<family>/<name>.pt
+  yaml: auto             # used only for training from scratch
+
+data:
+  dataset: uavcb
+  modality: rgb
+  yaml: null             # explicit dataset YAML overrides the registry
+  registry:
+    uavcb:
+      rgb: configs/datasets/UAV-CB-RGB.yaml
+      tir: configs/datasets/UAV-CB-TIR.yaml
+    lrdd:
+      rgb: configs/datasets/LRDD_v3-RGB.yaml
+      tir: configs/datasets/LRDD_v3-TIR.yaml
+
+train:
+  epochs: 100
+  imgsz: 640
+  device: '5,6'
+  batch: 32             # TOTAL across GPUs, not per rank
+  workers: 4            # per rank in native DDP
+  optimizer: SGD
+  lr0: 0.005
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  nbs: 64               # native nominal batch; accumulation managed by Ultralytics
+  cos_lr: true
+  warmup_epochs: 3.0
+  patience: 0           # disable early stopping
+  seed: 0
+  deterministic: true
+  amp: true
+  rect: false
+  multi_scale: 0.0
+  single_cls: false     # dataset class definitions are respected
+  cache: false
+  save: true
+  save_period: -1
+  val: true
+  plots: true
+  # Controlled fixed-resolution augmentation.
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  shear: 0.0
+  perspective: 0.0
+  fliplr: 0.5
+  flipud: 0.0
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.12
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+
+eval:
+  split: test
+  device: '6'
+  batch: 4
+  workers: 4
+  conf: 0.001
+  iou: 0.7
+  max_det: 300
+  rect: false
+  plots: true
+  half: false
+
+output:
+  project: mono_yolo_baseline/runs
+  name: auto

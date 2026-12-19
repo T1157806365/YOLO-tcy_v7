@@ -1,0 +1,10 @@
+# Use the existing tcy environment when possible. Choose a paired torch/torchvision
+# build appropriate for the local CUDA driver if creating a new environment.
+torch>=2.5
+torchvision>=0.20
+ultralytics==8.4.46
+ultralytics-thop
+numpy
+PyYAML
+opencv-python
+tqdm
