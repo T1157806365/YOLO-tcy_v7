@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+runs/
+logs/
+pid/
+checkpoints/
+configs/weights/
+*.pt
+*.onnx
+*.engine
+*.log
+*.pid
+mono_yolo_baseline/evaluation/
+mono_yolo_baseline/baseline_summary.csv
