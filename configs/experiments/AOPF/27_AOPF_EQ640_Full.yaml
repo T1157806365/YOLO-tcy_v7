@@ -1,6 +1,9 @@
 traincc: |
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
+  export CUBLAS_WORKSPACE_CONFIG=:4096:8
+  export PYTHONHASHSEED=0
+  export V7_STRICT_REPRO=1
   mkdir -p logs pid
   nohup python -u train.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full.yaml \
@@ -12,14 +15,14 @@ traincc: |
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u val.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full.yaml \
-    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed0/weights/best.pt \
+    --weights checkpoints/27_v5best_3yxenmj8/full_v7.pt \
     --split test \
     --device 0 \
     --batch 4 \
     --workers 4 \
     --warmup 10 \
     --son-lean \
-    --plots
+    --son-chunk 8
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7

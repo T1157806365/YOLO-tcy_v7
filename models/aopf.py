@@ -1,5 +1,6 @@
 """Full AOPF. Each RGB head routes independently across the shared thermal pyramid."""
 
+import os
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -73,6 +74,46 @@ def occupancy(box, hw):
     return yy[:, None, :, None] * xx[:, None, None, :]
 
 
+class _FixedCandidateGrid(torch.autograd.Function):
+    """Fixed, axis-separable AOPF grids only. Native forward, transpose in backward."""
+
+    @staticmethod
+    def forward(ctx, x, grid, k, h, w):
+        if grid.requires_grad:
+            raise RuntimeError("AOPF fixed sampler cannot differentiate learned grid coordinates")
+        # Every ROI uses the same K regular grids. Keep only the two axes.
+        g = grid[0].reshape(k, h, w, 2)
+        ctx.save_for_backward(g[:, 0, :, 0].clone(), g[:, :, 0, 1].clone())
+        ctx.dims = (*x.shape, k, h, w)
+        return F.grid_sample(x, grid, mode="bilinear", padding_mode="zeros",
+                             align_corners=False).reshape(x.shape[0], x.shape[1], k, h, w)
+
+    @staticmethod
+    def backward(ctx, grad):
+        b, c, hs, ws, k, h, w = ctx.dims
+        gx, gy = ctx.saved_tensors
+
+        def weights(axis, size):
+            # Inverse of the align_corners=False mapping. Ignore out-of-bounds taps.
+            u = ((axis + 1) * size - 1) * 0.5
+            pixels = torch.arange(size, dtype=axis.dtype, device=axis.device)
+            return (1 - (u[..., None] - pixels).abs()).clamp_min(0)
+
+        with torch.autocast(device_type=grad.device.type, enabled=False):
+            wx, wy = weights(gx, ws), weights(gy, hs)
+            # For each offset j, dX_j = Wy_j.T @ dY_j @ Wx_j.
+            # Group BC rows per offset. No scatter or accumulation into shared addresses.
+            dy = grad.permute(2, 0, 1, 3, 4).reshape(k, b*c*h, w)
+            tmp = torch.bmm(dy, wx)
+            del dy
+            cols = tmp.reshape(k, b*c, h, ws).transpose(1, 2).reshape(k, h, b*c*ws)
+            del tmp
+            dx = torch.bmm(wy.transpose(1, 2), cols)
+            del cols
+            grad_x = dx.reshape(k, hs, b, c, ws).sum(0).permute(1, 2, 0, 3).contiguous()
+        return grad_x, None, None, None, None
+
+
 def sample_candidates(x, hw, radius):
     """B,C,Hs,Ws -> B,C,K,Hq,Wq; source-grid offsets, cell centers.
     Same-grid integer offsets are exact; cross-grid bilinear with zero padding.
@@ -106,6 +147,10 @@ def sample_candidates(x, hw, radius):
         .reshape(1, k * h, w, 2)
         .expand(b, -1, -1, -1)
     )
+    if (torch.is_grad_enabled() and x.requires_grad
+            and torch.are_deterministic_algorithms_enabled()
+            and os.environ.get("V7_STRICT_REPRO") == "1"):
+        return _FixedCandidateGrid.apply(x, grid, k, h, w)
     return F.grid_sample(
         x, grid, mode="bilinear", padding_mode="zeros", align_corners=False
     ).reshape(b, c, k, h, w)

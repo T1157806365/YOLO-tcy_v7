@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import contextlib
+import os
 import random
 from pathlib import Path
 from typing import Dict, Iterable, List
@@ -30,7 +31,14 @@ def set_seed(seed: int = 0, deterministic: bool = True):
         torch.cuda.manual_seed_all(seed)
 
     if deterministic:
-        torch.use_deterministic_algorithms(False)
+        if os.environ.get("V7_STRICT_REPRO") == "1":
+            if torch.cuda.is_available() and os.environ.get("CUBLAS_WORKSPACE_CONFIG") not in (":4096:8", ":16:8"):
+                raise RuntimeError("Set CUBLAS_WORKSPACE_CONFIG=:4096:8 before starting Python")
+            torch.use_deterministic_algorithms(True, warn_only=False)
+            torch.backends.cuda.matmul.allow_tf32 = False
+            print("[V7 STRICT] deterministic_algorithms=True warn_only=False", flush=True)
+        else:
+            torch.use_deterministic_algorithms(False)
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
     else:

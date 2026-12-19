@@ -1,6 +1,9 @@
 traincc: |
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
+  export CUBLAS_WORKSPACE_CONFIG=:4096:8
+  export PYTHONHASHSEED=0
+  export V7_STRICT_REPRO=1
   mkdir -p logs pid
   nohup python -u train.py \
     --cfg configs/experiments/ablations/27_Only_ACRI.yaml \
@@ -18,7 +21,8 @@ traincc: |
     --batch 4 \
     --workers 4 \
     --warmup 10 \
-    --plots
+    --son-lean \
+    --son-chunk 8
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
