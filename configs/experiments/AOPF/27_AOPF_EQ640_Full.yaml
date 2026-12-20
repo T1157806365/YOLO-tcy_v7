@@ -15,7 +15,7 @@ traincc: |
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u val.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full.yaml \
-    --weights checkpoints/27_v5best_3yxenmj8/full_v7.pt \
+    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed0/weights/best.pt \
     --split test \
     --device 0 \
     --batch 4 \

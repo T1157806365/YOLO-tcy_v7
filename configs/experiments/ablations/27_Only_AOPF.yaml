@@ -2,33 +2,32 @@ traincc: |
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   export CUBLAS_WORKSPACE_CONFIG=:4096:8
-  export PYTHONHASHSEED=0
+  export PYTHONHASHSEED=42
   export V7_STRICT_REPRO=1
   mkdir -p logs pid
   nohup python -u train.py \
     --cfg configs/experiments/ablations/27_Only_AOPF.yaml \
-    > logs/yolo26s_UAVCB_27_Only_AOPF_100e_seed0.log 2>&1 &
-  echo $! > pid/yolo26s_UAVCB_27_Only_AOPF_100e_seed0.pid
-  tail -f logs/yolo26s_UAVCB_27_Only_AOPF_100e_seed0.log
+    > logs/yolo26s_UAVCB_27_Only_AOPF_100e_seed42.log 2>&1 &
+  echo $! > pid/yolo26s_UAVCB_27_Only_AOPF_100e_seed42.pid
+  tail -f logs/yolo26s_UAVCB_27_Only_AOPF_100e_seed42.log
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u val.py \
     --cfg configs/experiments/ablations/27_Only_AOPF.yaml \
-    --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_100e_seed0/weights/best.pt \
+    --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_100e_seed42/weights/best.pt \
     --split test \
     --device 0 \
     --batch 4 \
     --workers 4 \
     --warmup 10 \
-    --son-lean \
-    --son-chunk 8
+    --plots
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u visualize.py \
     --cfg configs/experiments/ablations/27_Only_AOPF.yaml \
-    --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_100e_seed0/weights/best.pt \
+    --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_100e_seed42/weights/best.pt \
     --split test \
     --device 0 \
     --conf 0.25 \
@@ -118,7 +117,7 @@ train:
   momentum: 0.937
   weight_decay: 0.0005
   amp: true
-  seed: 0
+  seed: 42
   deterministic: true
   grad_clip: 10.0
   val_interval: 1
@@ -161,4 +160,4 @@ eval:
   preview_num: 8
 output:
   project: runs/aopf
-  name: yolo26s_UAVCB_27_Only_AOPF_100e_seed0
+  name: yolo26s_UAVCB_27_Only_AOPF_100e_seed42

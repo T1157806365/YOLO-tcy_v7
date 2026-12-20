@@ -21,8 +21,7 @@ traincc: |
     --batch 4 \
     --workers 4 \
     --warmup 10 \
-    --son-lean \
-    --son-chunk 8
+    --plots
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7

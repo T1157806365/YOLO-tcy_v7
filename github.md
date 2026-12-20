@@ -4,12 +4,12 @@ git status
 git branch --show-current 
 git remote -v 
 # 基于当前代码创建新的备份分支 
-git switch -c backup-202612-19
+git switch -c backup-202612-20
 # 提交当前所有未被 .gitignore 排除的修改 
 git add . 
-git commit -m "Backup YOLO-tcy_v7 202612-19" 
+git commit -m "Backup YOLO-tcy_v7 202612-20" 
 # 上传新分支到 GitHub 
-git push -u origin backup-202612-19
+git push -u origin backup-202612-20
 
 
 # 重新推送
