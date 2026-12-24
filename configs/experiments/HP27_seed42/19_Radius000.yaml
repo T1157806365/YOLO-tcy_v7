@@ -29,7 +29,7 @@ traincc: |
     --cfg configs/experiments/HP27_seed42/19_Radius000.yaml \
     --weights runs/aopf/yolo26s_UAVCB_HP27_19_Radius000_100e_seed42/weights/best.pt \
     --split test \
-    --device 0 --batch 4 --workers 4 --warmup 10 --plots
+    --device 2 --batch 4 --workers 4 --warmup 10 --plots
 
   # 可视化
   conda activate tcy
@@ -37,7 +37,7 @@ traincc: |
   python -u visualize.py \
     --cfg configs/experiments/HP27_seed42/19_Radius000.yaml \
     --weights runs/aopf/yolo26s_UAVCB_HP27_19_Radius000_100e_seed42/weights/best.pt \
-    --split test --device 0 --conf 0.25 --side 400 \
+    --split test --device 2 --conf 0.25 --side 400 \
     --indices 0 50 100 150 200 250 300 350 400 450 500 550 600
 
 model:
