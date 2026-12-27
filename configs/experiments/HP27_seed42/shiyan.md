@@ -63,9 +63,11 @@ tail -f logs/HP27_ACRI_Group6_seed42.log
 # 验证
 conda activate tcy
 cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
+GPU=7
 mkdir -p logs pid
-LOG="logs/HP27_finished_test_seed42_$(date +%Y%m%d_%H%M%S).log"
-CUDA_VISIBLE_DEVICES=0 nohup python -u - > "$LOG" 2>&1 <<'PY' &
+LOG="logs/HP27_finished_test_seed42_GPU${GPU}_$(date +%Y%m%d_%H%M%S).log"
+CUDA_VISIBLE_DEVICES="$GPU" nohup python -u - > "$LOG" 2>&1 <<'PY' &
+import os
 import json
 import subprocess
 import sys
@@ -75,6 +77,7 @@ cfg_dir = Path("configs/experiments/HP27_seed42")
 ready = []
 skipped = []
 failed = []
+print(f"[GPU] Physical GPU: {os.environ.get('CUDA_VISIBLE_DEVICES')}")
 for cfg in sorted(cfg_dir.glob("[0-9][0-9]_*.yaml")):
     try:
         c = yaml.safe_load(cfg.read_text())
@@ -137,5 +140,8 @@ print(f"跳过实验: {skipped}")
 print("=" * 60)
 sys.exit(1 if failed else 0)
 PY
-echo $! > pid/HP27_finished_test_seed42.pid
+echo $! > "pid/HP27_finished_test_seed42_GPU${GPU}.pid"
+echo "GPU: $GPU"
+echo "PID: $(cat pid/HP27_finished_test_seed42_GPU${GPU}.pid)"
+echo "LOG: $LOG"
 tail -F "$LOG"

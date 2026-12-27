@@ -32,12 +32,18 @@ def load_cfg(path=DEFAULT_CFG):
     a = m["acri"]
     p = m["aopf"]
     t = cfg["train"]
+    # EQ1920_ABLATION: no ACRI; all detector and loader grids must be 1920.
+    eq1920 = (
+        m["name"] == "yolo26s"
+        and not m["use_acri"]
+        and m["local_input"] == d["rgb_imgsz"] == d["rgb_semantic_imgsz"] == d["tir_imgsz"] == 1920
+    )
     if (
         m["name"] != "yolo26s"
         or m["local_input"] != 640
         or d["rgb_semantic_imgsz"] != 640
         or d["tir_imgsz"] != 640
-    ):
+    ) and not eq1920:
         raise ValueError("Expected YOLO26s with 640 semantic and local inputs")
     if m["use_acri"]:
         if d["rgb_imgsz"] != 1920 or not 32 <= a["min_crop"] <= a["max_crop"] <= 1920:

@@ -59,6 +59,14 @@ def make_loader(cfg, split, batch, workers, rank=0, world=1):
         photo_cfg=a if train else None,
         strict_pair=True,
     )
+    # EQ1920_ABLATION: match train/val/test resize behavior, including visualization.
+    # RSDTPairedDataset reads samples lazily using self.scaleup.
+    if (
+        not cfg["model"]["use_acri"]
+        and cfg["model"]["local_input"] == d["rgb_imgsz"] == d["rgb_semantic_imgsz"] == d["tir_imgsz"] == 1920
+    ):
+        ds.scaleup = True
+        print("[EQ1920] Full-image paired letterbox 1920; scaleup=True", flush=True)
     collate = ds.collate_fn
     sampler = None
     if world > 1:

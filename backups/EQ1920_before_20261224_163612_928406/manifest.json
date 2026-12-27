@@ -1,0 +1,21 @@
+{
+  "root": "/mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7",
+  "changes": {
+    "engine/config.py": {
+      "before": "efb4557f9f24222852e51a23d953bf8fe5d35c140d603ae222fd7f52b335da07",
+      "after": "c64a77dc33a8a7eee662282ccefd28e64fa55028d59d3e7eb9ed2a43f1ac5268"
+    },
+    "engine/runner.py": {
+      "before": "99dd4aa9d87071ae001a5ee61211e0a675c1e1ea3d5287c5b74997ee883853b6",
+      "after": "aad811c9b13a4197d357c7618a80519162beb43a66c9a14b6dc23569899ca113"
+    },
+    "configs/experiments/ablations/EQ1920_seed42/27_Base_EQ1920_seed42.yaml": {
+      "before": null,
+      "after": "bd96be7d8f71ec9d67579830093b81f0696ab11a732171d40f5bece86545582a"
+    },
+    "configs/experiments/ablations/EQ1920_seed42/27_Only_AOPF_EQ1920_seed42.yaml": {
+      "before": null,
+      "after": "b1fc5034e90eeaef9b6e3b1e4bbd040995df14389993084795d0717defa29ea5"
+    }
+  }
+}

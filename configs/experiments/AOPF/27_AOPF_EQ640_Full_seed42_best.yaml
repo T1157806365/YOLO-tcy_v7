@@ -7,15 +7,15 @@ traincc: |
   mkdir -p logs pid
   nohup python -u train.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full_seed42_best.yaml \
-    > logs/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26.log 2>&1 &
-  echo $! > pid/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26.pid
-  tail -f logs/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26.log
+    > logs/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26.log 2>&1 &
+  echo $! > pid/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26.pid
+  tail -f logs/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26.log
 
   conda activate tcy
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u val.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full_seed42_best.yaml \
-    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26/weights/best.pt \
+    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26/weights/best.pt \
     --split test \
     --device 0 \
     --batch 4 \
@@ -28,7 +28,7 @@ traincc: |
   cd /mnt/sda/taochangyong/Projects/Model/YOLO-tcy_v7
   python -u visualize.py \
     --cfg configs/experiments/AOPF/27_AOPF_EQ640_Full_seed42_best.yaml \
-    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26/weights/best.pt \
+    --weights runs/aopf/yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26/weights/best.pt \
     --split test \
     --device 0 \
     --conf 0.25 \
@@ -55,7 +55,7 @@ model:
     assist_prob: 0.8
     assist_epochs: 30
     candidate_pool: 32
-    range_softness: 12.0  #48.0
+    range_softness: 48.0  #48.0
     recovery_expand: 1.6
     complement_weight: 1.0
     positive_radius: 0.1
@@ -89,7 +89,7 @@ model:
     use_match_evidence: true
     routing_temperature: 1.0
     cross_level_radius: 1
-    cross_level_sigma: 0.8
+    cross_level_sigma: 1.2
     p3:
       radius: 2
       spatial_sigma: 2.4  # 1.6
@@ -162,4 +162,4 @@ eval:
   preview_num: 8
 output:
   project: runs/aopf
-  name: yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_05_20_26
+  name: yolo26s_UAVCB_27_AOPF_EQ640_Full_100e_seed42_best_26
