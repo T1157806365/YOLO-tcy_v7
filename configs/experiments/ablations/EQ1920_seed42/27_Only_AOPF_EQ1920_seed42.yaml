@@ -33,7 +33,7 @@ traincc: |
   export CUBLAS_WORKSPACE_CONFIG=:4096:8
   export PYTHONHASHSEED=42
   export V7_STRICT_REPRO=1
-  python -u val.py --cfg configs/experiments/ablations/EQ1920_seed42/27_Only_AOPF_EQ1920_seed42.yaml --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_EQ1920_100e_seed42/weights/best.pt --split test --device 4 --batch 1 --workers 4 --warmup 10 --plots
+  python -u val.py --cfg configs/experiments/ablations/EQ1920_seed42/27_Only_AOPF_EQ1920_seed42.yaml --weights runs/aopf/yolo26s_UAVCB_27_Only_AOPF_EQ1920_100e_seed42/weights/best.pt --split test --device 0 --batch 1 --workers 4 --warmup 10 --plots
 
   # Visualize
   conda activate tcy

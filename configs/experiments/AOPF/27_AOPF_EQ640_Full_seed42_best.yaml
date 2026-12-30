@@ -55,7 +55,7 @@ model:
     assist_prob: 0.8
     assist_epochs: 30
     candidate_pool: 32
-    range_softness: 48.0  #48.0
+    range_softness: 48.0
     recovery_expand: 1.6
     complement_weight: 1.0
     positive_radius: 0.1
@@ -92,13 +92,13 @@ model:
     cross_level_sigma: 1.2
     p3:
       radius: 2
-      spatial_sigma: 2.4  # 1.6
+      spatial_sigma: 2.4
     p4:
-      radius: 2  # 1
-      spatial_sigma: 1.2  # 0.8
+      radius: 1
+      spatial_sigma: 1.2
     p5:
-      radius: 2  # 1
-      spatial_sigma: 1.2  # 0.8
+      radius: 1  # 1
+      spatial_sigma: 1.2
 data:
   rgb: configs/datasets/UAV-CB-RGB.yaml
   tir: configs/datasets/UAV-CB-TIR.yaml
